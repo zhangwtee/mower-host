@@ -26,6 +26,7 @@ fi
 
 # 2. 配置 udev 设备别名
 # 别名按 USB 芯片 ID 认，不看插在哪个口 —— 换口、重插都还是这个名字。
+# 底盘那颗是 CH9102（1a86:55d4，枚举为 ttyACM*）；CH340 是 1a86:7523，别混。
 echo "[2/4] 配置硬件规则..."
 echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", SYMLINK+="mower_chassis"' | sudo tee /etc/udev/rules.d/98-mower-chassis.rules > /dev/null
 echo 'SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="mower_lidar"' | sudo tee /etc/udev/rules.d/97-mower-lidar.rules > /dev/null

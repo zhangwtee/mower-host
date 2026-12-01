@@ -312,7 +312,8 @@ p3_configure() {
 
   # udev 规则（方案 4.4；波特率在协议/参数内，规则只做别名，不设波特率）
   sudo tee /etc/udev/rules.d/98-mower-chassis.rules >/dev/null <<'RULES'
-# 底盘串口（1a86:55d4），串口别名 /dev/mower_chassis，波特率 115200（代码内设定）
+# 底盘串口：CH9102（1a86:55d4，枚举为 ttyACM*），别名 /dev/mower_chassis，波特率 115200（代码内设定）
+# 注意 55d4 不是 CH340 —— CH340 全系是 1a86:7523，规则匹配的是实物这颗 CH9102
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", SYMLINK+="mower_chassis"
 RULES
   sudo tee /etc/udev/rules.d/97-mower-lidar.rules >/dev/null <<'RULES'

@@ -106,7 +106,8 @@ class ChassisBridge(Node):
 
         self.odom_pub = self.create_publisher(Odometry, '/odom', 10)
         self.imu_pub = self.create_publisher(Imu, '/imu/data_raw', 10)
-
+        self.volt_pub = self.create_publisher(Float32, '/PowerVoltage', 10)
+        self.dist_pub = self.create_publisher(Int16MultiArray, '/ultrasonic_mm', 10)
 
         self.ack_pub = self.create_publisher(String, '/cmd_ack', 10)
         # 锁存状态用 latched 发布：界面上半路重启时也能立刻知道"现在是急停中"
@@ -124,6 +125,8 @@ class ChassisBridge(Node):
 
 
 
+        self._parser = UplinkParser()        # 24 字节底盘帧
+        self._dist_parser = DistanceParser() # 19 字节超声波帧
         self._q = queue.Queue(maxsize=200)
         self._ahrs = Mahony()
         self._lock = threading.Lock()
@@ -132,7 +135,7 @@ class ChassisBridge(Node):
         self._last_cmd = None
         self._stopped = False
         self._volt_count = 0
-        self._estop = False          # 桥自己的急停锁存；固件也锁存，两道叠着
+        self._estop = False          # 桥自己的急停锁存；固件侧不锁存，只有这一道
         self._pending = None         # 待确认命令
         self._last_ack = 0.0
         self._last_zero = 0.0

@@ -13,7 +13,7 @@
 
 ## 硬件与依赖
 
-底盘是 STM32F407 加一块驱动板，雷达用 RPLidar C1，USB 转串口芯片是 CH340，设备 ID `1a86:55d4`。
+底盘是 STM32F407 加一块驱动板，雷达用 RPLidar C1，USB 转串口芯片是 **CH9102**（`1a86:55d4`，枚举为 `ttyACM0`）。
 
 软件要装 ROS 2 Jazzy，另外装 `robot_localization`，`/odom_combined` 和 TF 由它出。要建图导航再装 `slam_toolbox` 或 Nav2。
 
